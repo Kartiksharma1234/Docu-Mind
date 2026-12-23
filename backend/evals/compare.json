@@ -1,0 +1,38 @@
+{
+  "about": "Planted changes between document versions. A reported change matches an expected one when the kind agrees and its text (side a or b, as named) contains 'where'; 'numbers' (if given) must appear among the reported number changes. Reported changes that match nothing are false positives. The 'identical' pair is the same content rendered twice (different file bytes), so any change there is a false positive.",
+  "pairs": [
+    {
+      "id": "contract v3 → v4 (demo set)",
+      "a": "demo:kestrel_msa_v3.pdf",
+      "b": "demo:kestrel_msa_v4.pdf",
+      "expect": [
+        {"kind": "modified", "where": "VERSION 3", "side": "a", "note": "running header, both pages"},
+        {"kind": "modified", "where": "Draft dated 12 August 2026", "side": "a", "numbers": [["12 August 2026", "3 September 2026"]]},
+        {"kind": "modified", "where": "7.1 The Client shall pay", "side": "a", "numbers": [["30", "45"]]},
+        {"kind": "removed", "where": "7.3 The Provider may suspend", "side": "a"},
+        {"kind": "renumbered", "where": "7.4 Fees are fixed", "side": "a"},
+        {"kind": "modified", "where": "8.1 Each party", "side": "a", "numbers": [["6", "12"]]},
+        {"kind": "modified", "where": "Reefer transport", "side": "a", "numbers": [["48.50", "51.00"]]}
+      ]
+    },
+    {
+      "id": "packaging quote rev 0 → rev 1 (synthetic)",
+      "a": "quote:0",
+      "b": "quote:1",
+      "expect": [
+        {"kind": "modified", "where": "Date: 21 October 2026", "side": "a", "numbers": [["21 October 2026", "4 November 2026"]]},
+        {"kind": "modified", "where": "Laminated pouch, 1 kg", "side": "a", "numbers": [["5.10", "5.35"]]},
+        {"kind": "added", "where": "Shrink sleeve", "side": "b"},
+        {"kind": "modified", "where": "Sub-total", "side": "a", "note": "totals follow the line-item changes"},
+        {"kind": "modified", "where": "Lead time", "side": "a", "numbers": [["21", "28"]]},
+        {"kind": "removed", "where": "Prices are subject to revision", "side": "a"}
+      ]
+    },
+    {
+      "id": "identical content, re-rendered (synthetic)",
+      "a": "quote:0",
+      "b": "quote:0b",
+      "expect": []
+    }
+  ]
+}

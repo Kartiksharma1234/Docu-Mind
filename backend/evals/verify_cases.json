@@ -1,0 +1,402 @@
+{
+  "about": "Synthetic Verify cases. Every case is its own workspace holding the base report (a fictional company's audited P&L, segment note and capex line, internally consistent) plus the case's extra documents. 'expect' lists the findings a careful analyst would raise, as kind + metric. Cases with expect=[] are consistent restatements: any finding there is a false positive. Hard negatives (marked 'hard') are phrasings a rule-based reader is likely to get wrong; they are kept so the score isn't flattered.",
+  "base": {
+    "name": "halcyon_annual_report_fy2024-25.pdf",
+    "vars": {
+      "seg_total": "580.00",
+      "pbt": "60.00"
+    },
+    "blocks": [
+      {
+        "cap": "HALCYON TEXTILES LTD · ANNUAL REPORT FY 2024–25 · AUDITED"
+      },
+      {
+        "h1": "Statement of Profit and Loss"
+      },
+      {
+        "p": "for the year ended 31 March 2025 · ₹ in crore"
+      },
+      {
+        "head": [
+          "Particulars",
+          "FY 2024–25",
+          "FY 2023–24"
+        ],
+        "rows": [
+          [
+            "Revenue from operations",
+            "580.00",
+            "520.00"
+          ],
+          [
+            "Other income",
+            "14.00",
+            "12.00"
+          ],
+          [
+            "<b>Total income</b>",
+            "<b>594.00</b>",
+            "<b>532.00</b>"
+          ],
+          [
+            "Cost of materials consumed",
+            "350.00",
+            "318.00"
+          ],
+          [
+            "Employee benefits expense",
+            "70.00",
+            "64.00"
+          ],
+          [
+            "Finance costs",
+            "14.20",
+            "15.80"
+          ],
+          [
+            "Depreciation and amortisation",
+            "22.00",
+            "20.00"
+          ],
+          [
+            "Other expenses",
+            "77.80",
+            "61.80"
+          ],
+          [
+            "<b>Total expenses</b>",
+            "<b>534.00</b>",
+            "<b>479.60</b>"
+          ],
+          [
+            "<b>Profit before tax</b>",
+            "<b>{pbt}</b>",
+            "<b>52.40</b>"
+          ],
+          [
+            "Tax expense",
+            "14.90",
+            "13.20"
+          ],
+          [
+            "<b>Profit for the year</b>",
+            "<b>45.10</b>",
+            "<b>39.20</b>"
+          ]
+        ]
+      },
+      {
+        "h3": "Note 21 · Revenue by segment"
+      },
+      {
+        "head": [
+          "Segment",
+          "FY 2024–25",
+          "FY 2023–24"
+        ],
+        "rows": [
+          [
+            "Yarn",
+            "310.00",
+            "280.00"
+          ],
+          [
+            "Fabric",
+            "200.00",
+            "180.00"
+          ],
+          [
+            "Exports",
+            "70.00",
+            "60.00"
+          ],
+          [
+            "<b>Total</b>",
+            "<b>{seg_total}</b>",
+            "<b>520.00</b>"
+          ]
+        ]
+      },
+      {
+        "h3": "Note 24 · Employee benefits expense"
+      },
+      {
+        "p": "The company had 1,650 employees on its rolls at 31 March 2025."
+      },
+      {
+        "h3": "Capital expenditure"
+      },
+      {
+        "p": "Capital expenditure during the year was ₹53.00 crore, of which ₹20.00 crore was spent on the Pune weaving unit."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "N0 base report alone",
+      "docs": [],
+      "expect": []
+    },
+    {
+      "id": "C1 'crossed' bound not met",
+      "docs": [
+        {
+          "name": "md_letter.pdf",
+          "text": "Revenue from operations crossed ₹600 crore this year, a first for Halcyon."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "contradiction",
+          "metric": "revenue"
+        }
+      ]
+    },
+    {
+      "id": "N1 'crossed' bound met",
+      "docs": [
+        {
+          "name": "md_letter.pdf",
+          "text": "Revenue from operations crossed ₹550 crore this year, a first for Halcyon."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C2 exact profit misquoted",
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "Net profit for the year was ₹42.50 crore."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "contradiction",
+          "metric": "profit_for_year"
+        }
+      ]
+    },
+    {
+      "id": "N2 profit restated with prior year",
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "Net profit for the year was ₹45.10 crore, against ₹39.20 crore in the previous year."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C3 'about' headcount off by 21%",
+      "docs": [
+        {
+          "name": "md_letter.pdf",
+          "text": "Our team has grown to about 2,000 employees across three plants."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "contradiction",
+          "metric": "employees"
+        }
+      ]
+    },
+    {
+      "id": "N3 'about' headcount within 5%",
+      "docs": [
+        {
+          "name": "md_letter.pdf",
+          "text": "Our team has grown to about 1,700 employees across three plants."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C4 wrong figure in another scale (million)",
+      "docs": [
+        {
+          "name": "investor_deck.pdf",
+          "text": "Revenue from operations was ₹6,200 million."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "contradiction",
+          "metric": "revenue"
+        }
+      ]
+    },
+    {
+      "id": "N4 same figure in another scale (million)",
+      "docs": [
+        {
+          "name": "investor_deck.pdf",
+          "text": "Revenue from operations was ₹5,800 million."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C5 finance costs misquoted in a second document",
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "Finance costs were ₹12.40 crore."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "contradiction",
+          "metric": "finance_costs"
+        }
+      ]
+    },
+    {
+      "id": "C6 segment total misprinted",
+      "vars": {
+        "seg_total": "585.00"
+      },
+      "docs": [],
+      "expect": [
+        {
+          "kind": "arithmetic",
+          "metric": "revenue"
+        },
+        {
+          "kind": "contradiction",
+          "metric": "revenue"
+        }
+      ]
+    },
+    {
+      "id": "C7 'below' bound not met",
+      "docs": [
+        {
+          "name": "md_letter.pdf",
+          "text": "Revenue from operations stayed below ₹500 crore despite strong exports."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "contradiction",
+          "metric": "revenue"
+        }
+      ]
+    },
+    {
+      "id": "N7 'under' bound met",
+      "docs": [
+        {
+          "name": "md_letter.pdf",
+          "text": "Revenue from operations stayed under ₹600 crore, as planned."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C8 capex digits transposed",
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "Capital expenditure was ₹35.00 crore."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "contradiction",
+          "metric": "capex"
+        }
+      ]
+    },
+    {
+      "id": "C9 wrong figure in lakh",
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "Finance costs were ₹1,520 lakh."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "contradiction",
+          "metric": "finance_costs"
+        }
+      ]
+    },
+    {
+      "id": "N8 'approximately' total income within 5%",
+      "docs": [
+        {
+          "name": "md_letter.pdf",
+          "text": "Total income was approximately ₹600 crore."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "N9 hard: a part of capex without 'of which'",
+      "hard": true,
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "Capital expenditure of ₹20.00 crore went to the Pune weaving unit."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "N10 hard: prior-year figure named by its year",
+      "hard": true,
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "In FY 2023–24, revenue from operations was ₹520.00 crore."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C10 stated growth doesn't match the figures",
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "Revenue from operations was ₹580.00 crore, against ₹520.00 crore in the previous year, an increase of 15.0%."
+        }
+      ],
+      "expect": [
+        {
+          "kind": "arithmetic",
+          "metric": "revenue_growth"
+        }
+      ]
+    },
+    {
+      "id": "N11 stated growth matches the figures",
+      "docs": [
+        {
+          "name": "press_release.pdf",
+          "text": "Revenue from operations was ₹580.00 crore, against ₹520.00 crore in the previous year, an increase of 11.5%."
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C11 profit before tax misprinted",
+      "vars": {
+        "pbt": "62.00"
+      },
+      "docs": [],
+      "expect": [
+        {
+          "kind": "arithmetic",
+          "metric": "profit_before_tax"
+        },
+        {
+          "kind": "arithmetic",
+          "metric": "profit_for_year"
+        }
+      ]
+    }
+  ]
+}

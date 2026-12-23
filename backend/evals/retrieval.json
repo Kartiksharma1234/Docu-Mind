@@ -1,0 +1,28 @@
+{
+  "about": "Retrieval eval over the fictional demo set. 'expect' = the file and page that hold the answer. Questions with expect=null have no answer in the documents; a correct system returns no evidence for them.",
+  "questions": [
+    {"q": "What was revenue from operations in FY 2024-25?", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [4, 5, 6]}},
+    {"q": "What does the managing director say about revenue crossing 550 crore?", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [2]}},
+    {"q": "How much were finance costs?", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [5, 6]}},
+    {"q": "What dividend did the board recommend?", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [4]}},
+    {"q": "How many employees does the company have?", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [2, 6]}},
+    {"q": "What is the debt to equity ratio?", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [3]}},
+    {"q": "Which risks does the company face?", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [4]}},
+    {"q": "How much was spent on capital expenditure at Hosur?", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [4]}},
+    {"q": "Revenue split by segment, exports and edible oils", "expect": {"file": "aranya_annual_report_fy2024-25.pdf", "pages": [6]}},
+    {"q": "Within how many days must invoices be paid under version 4?", "expect": {"file": "kestrel_msa_v4.pdf", "pages": [1]}},
+    {"q": "When can the provider suspend the services for non-payment?", "expect": {"file": "kestrel_msa_v3.pdf", "pages": [1]}},
+    {"q": "What is the cap on each party's liability?", "expect": {"file": ["kestrel_msa_v3.pdf", "kestrel_msa_v4.pdf"], "pages": [2]}},
+    {"q": "Which courts have jurisdiction over disputes?", "expect": {"file": ["kestrel_msa_v3.pdf", "kestrel_msa_v4.pdf"], "pages": [2]}},
+    {"q": "What is the rate for reefer transport per km?", "expect": {"file": ["kestrel_msa_v3.pdf", "kestrel_msa_v4.pdf"], "pages": [2]}},
+    {"q": "How long is the initial term of the agreement?", "expect": {"file": ["kestrel_msa_v3.pdf", "kestrel_msa_v4.pdf"], "pages": [1]}},
+    {"q": "What is the unit price of the 1 kg laminated pouch?", "expect": {"file": "nilgiri_packaging_quote.pdf", "pages": [1]}},
+    {"q": "What is the lead time and payment term on the packaging quotation?", "expect": {"file": "nilgiri_packaging_quote.pdf", "pages": [1]}},
+    {"q": "Until when is the packaging quote valid?", "expect": {"file": "nilgiri_packaging_quote.pdf", "pages": [1]}},
+    {"q": "How many marks is the question on compound annual growth rate worth?", "expect": {"file": "corporate_accounting_paper_i.pdf", "pages": [1]}},
+    {"q": "How long is the corporate accounting exam?", "expect": {"file": "corporate_accounting_paper_i.pdf", "pages": [1]}},
+    {"q": "What is the boiling point of mercury?", "expect": null},
+    {"q": "Who won the 2022 football world cup?", "expect": null},
+    {"q": "What is the CEO's favourite colour?", "expect": null}
+  ]
+}
