@@ -1,0 +1,194 @@
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --lamp-x: 22vw;
+    --lamp-y: 18vh;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.91 0 0 0 0 0.85 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  html {
+    @apply bg-ink-950 text-paper-100;
+    font-family: theme("fontFamily.sans");
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-screen bg-ink-950;
+  }
+
+  ::selection {
+    @apply bg-lamp-400 text-ink-950;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.lamp.400");
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: theme("fontFamily.display");
+    font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
+    font-weight: 380;
+  }
+}
+
+@layer components {
+  /* Paper grain over everything, never intercepting input. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 60;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.028;
+  }
+
+  /* Catalogue label: small mono caps, like an archive index card. */
+  .catalogue {
+    font-family: theme("fontFamily.mono");
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .figures {
+    font-family: theme("fontFamily.mono");
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hairline {
+    border-color: theme("colors.ink.700");
+  }
+
+  /* Ruled ledger lines, used behind empty tables and paper surfaces. */
+  .ledger-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 47px,
+      rgb(58 52 45 / 0.55) 47px,
+      rgb(58 52 45 / 0.55) 48px
+    );
+  }
+
+  .display-wonk {
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+
+  .paper-shimmer {
+    background-color: theme("colors.ink.800");
+    background-image: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(242 165 65 / 0.07) 45%,
+      rgb(239 232 218 / 0.06) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor replaces the native one on fine pointers; text fields keep their caret cursor. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+html.custom-cursor input:not([type="range"]),
+html.custom-cursor textarea {
+  cursor: text !important;
+}
+
+/* The Simulate slider: a hairline track with a lamp-amber thumb. */
+.lamp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+}
+.lamp-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgb(239 232 218 / 0.3);
+}
+.lamp-range::-moz-range-track {
+  height: 1px;
+  background: rgb(239 232 218 / 0.3);
+}
+.lamp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -6px;
+  height: 13px;
+  width: 13px;
+  border-radius: 9999px;
+  background: #f2a541;
+  box-shadow: 0 0 10px 2px rgb(242 165 65 / 0.45);
+}
+.lamp-range::-moz-range-thumb {
+  height: 13px;
+  width: 13px;
+  border: 0;
+  border-radius: 9999px;
+  background: #f2a541;
+}
+
+@keyframes fadein {
+  to { opacity: 1; }
+}
+
+@keyframes scroll-tick {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(330%); }
+}
+.scroll-tick {
+  animation: scroll-tick 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: only the brief sheet, on white, without the desk, shell or cursor. */
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; }
+  canvas, aside, nav, header.md\:hidden, [aria-hidden="true"].fixed { display: none !important; }
+  main { padding: 0 !important; }
+  .brief-sheet { box-shadow: none !important; background-image: none !important; padding: 0 !important; }
+}
